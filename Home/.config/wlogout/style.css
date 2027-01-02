@@ -1,0 +1,126 @@
+@import "colors.css";
+
+/* ==============================
+   Global
+============================== */
+
+* {
+    font-family: "Inter", "Roboto", sans-serif;
+    font-weight: 500;
+    transition: 200ms ease;
+}
+
+/* ==============================
+   Window
+============================== */
+
+window {
+    background-color: alpha(@background, 0.85);
+}
+
+/* ==============================
+   Buttons
+============================== */
+
+button {
+    color: @on_surface;
+    background-color: @surface_container;
+
+    border: 1px solid @outline_variant;
+    border-radius: 24px;
+
+    margin: 8px;
+    padding: 24px;
+
+    background-repeat: no-repeat;
+    background-position: center 35%;
+    background-size: 48px;
+
+    box-shadow: none;
+    text-shadow: none;
+}
+
+/* ==============================
+   Hover
+============================== */
+
+button:hover {
+    background-color: @primary_container;
+    color: @on_primary_container;
+
+    border: 1px solid @primary;
+
+    background-size: 56px;
+}
+
+/* ==============================
+   Focus
+============================== */
+
+button:focus {
+    background-color: @secondary_container;
+    color: @on_secondary_container;
+
+    border: 1px solid @secondary;
+    outline: none;
+}
+
+/* ==============================
+   Active
+============================== */
+
+button:active {
+    background-color: @tertiary_container;
+    color: @on_tertiary_container;
+}
+
+/* ==============================
+   Labels
+============================== */
+
+button label {
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-top: 75px;
+}
+
+/* ==============================
+   Individual Icons
+============================== */
+
+#lock {
+    background-image: image(
+        url("/usr/share/wlogout/icons/lock.png")
+    );
+}
+
+#logout {
+    background-image: image(
+        url("/usr/share/wlogout/icons/logout.png")
+    );
+}
+
+#suspend {
+    background-image: image(
+        url("/usr/share/wlogout/icons/suspend.png")
+    );
+}
+
+#hibernate {
+    background-image: image(
+        url("/usr/share/wlogout/icons/hibernate.png")
+    );
+}
+
+#shutdown {
+    background-image: image(
+        url("/usr/share/wlogout/icons/shutdown.png")
+    );
+}
+
+#reboot {
+    background-image: image(
+        url("/usr/share/wlogout/icons/reboot.png")
+    );
+}

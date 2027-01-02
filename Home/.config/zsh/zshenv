@@ -1,0 +1,13 @@
+# Default applications
+export EDITOR="nvim"
+export VISUAL="nvim"
+export PAGER="less"
+export BROWSER="brave"
+export MOVPLAY="vlc"
+export PICVIEW="feh"
+export SNDPLAY="vlc"
+export CM_LAUNCHER="rofi"
+export TERMINAL="kitty"
+
+
+# Development

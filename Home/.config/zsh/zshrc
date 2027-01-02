@@ -1,0 +1,97 @@
+
+# Zsh Options
+autoload -Uz colors
+colors
+
+setopt autocd
+setopt correct
+setopt interactivecomments
+setopt magicequalsubst
+setopt nonomatch
+setopt notify
+setopt numericglobsort
+setopt promptsubst
+
+
+# Completion
+# Case-insensitive completion
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+# Completion menu
+zstyle ':completion:*' menu select
+
+# Completion behavior
+setopt AUTO_MENU
+setopt COMPLETE_IN_WORD
+
+
+# History
+HISTFILE="$HOME/.cache/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+
+[[ -d "${HISTFILE:h}" ]] || mkdir -p "${HISTFILE:h}"
+
+setopt extendedhistory
+setopt sharehistory
+setopt hist_ignore_space
+setopt hist_ignore_all_dups
+setopt hist_save_no_dups
+setopt hist_find_no_dups
+
+
+# ZINIT
+ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
+
+if [[ ! -f "$ZINIT_HOME/zinit.zsh" ]]; then
+    print -u2 "Zinit is not installed. Install it manually."
+else
+    source "$ZINIT_HOME/zinit.zsh"
+
+    # Completion plugins
+    zinit light zsh-users/zsh-completions
+
+    # Autosuggestions
+    zinit light zsh-users/zsh-autosuggestions
+
+    # Initialize completion system
+    autoload -Uz compinit
+    compinit
+
+    # Fuzzy completion
+    zinit light Aloxaf/fzf-tab
+
+    # Replay completion configuration
+    zinit cdreplay -q
+
+    # Syntax highlighting (keep last)
+    zinit light zsh-users/zsh-syntax-highlighting
+fi
+
+
+# GIT Prompt
+autoload -Uz vcs_info
+autoload -Uz add-zsh-hook
+
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' formats '%F{red}(%F{green} %b%F{red})%f'
+
+add-zsh-hook precmd vcs_info
+
+# Prompt
+PROMPT='%B%F{yellow} %F{blue} %1~ ${vcs_info_msg_0_}%F{magenta}%f%b '
+
+
+# Keybindings
+bindkey -e
+
+bindkey ' ' magic-space
+bindkey '^[[3;5~' kill-word
+bindkey '^[[3~' delete-char
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+bindkey '^[[5~' beginning-of-buffer-or-history
+bindkey '^[[6~' end-of-buffer-or-history
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[Z' undo

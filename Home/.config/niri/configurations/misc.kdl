@@ -1,0 +1,135 @@
+//
+// NIRI CONFIGURATION
+// Author: Faust
+//
+
+// ==========================================
+// 1. GENERAL SETTINGS
+// ==========================================
+
+prefer-no-csd
+screenshot-path null
+
+
+// ==========================================
+// 2. ENVIRONMENT VARIABLES
+// ==========================================
+
+environment {
+    // Graphics / Rendering
+    WLR_EGL_NO_MODIFIERS "1"
+    WLR_DRM_NO_ATOMIC "1"
+    WLR_RENDER_NO_EXPLICIT_SYNC "1"
+
+    // Desktop / Session
+    XDG_CURRENT_DESKTOP "niri"
+    XDG_SESSION_DESKTOP "niri"
+    XDG_SESSION_TYPE "wayland"
+
+    // GTK
+    GDK_SCALE "1"
+	GDK_BACKEND "wayland,x11"
+
+    // SDL / Clutter
+    SDL_VIDEODRIVER "wayland"
+    CLUTTER_BACKEND "wayland"
+
+    // Electron
+    ELECTRON_OZONE_PLATFORM_HINT "wayland"
+
+	// Qt
+    QT_QPA_PLATFORM "wayland;xcb"
+	QT_QPA_PLATFORMTHEME "gtk3"
+	QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+
+    // Mozilla Firefox
+    MOZ_ENABLE_WAYLAND "1"
+
+    // Cursor
+    XCURSOR_THEME "Bibata-Modern-Classic"
+    XCURSOR_SIZE "24"
+}
+
+
+// ==========================================
+// 3. GESTURES
+// ==========================================
+
+gestures {
+    // Drag and drop: screen edge scrolling
+    dnd-edge-view-scroll {
+        trigger-width 30
+        delay-ms 100
+        max-speed 1500
+    }
+
+    // Drag and drop: workspace switching
+    dnd-edge-workspace-switch {
+        trigger-height 50
+        delay-ms 100
+        max-speed 1500
+    }
+
+    // Hot corners
+    hot-corners {
+        off
+
+        // top-left
+        // top-right
+        // bottom-left
+        // bottom-right
+    }
+}
+
+
+// ==========================================
+// 4. CURSOR
+// ==========================================
+
+cursor {
+    xcursor-theme "Bibata-Modern-Classic"
+    xcursor-size 24
+
+    hide-when-typing
+}
+
+
+// ==========================================
+// 5. DEBUG / COMPATIBILITY
+// ==========================================
+
+debug {
+    // Allows notification actions and window activation from Noctalia.
+    honor-xdg-activation-with-invalid-serial
+}
+
+
+// ==========================================
+// 6. HOTKEY OVERLAY
+// ==========================================
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+
+// ==========================================
+// 7. XWAYLAND COMPATIBILITY
+// ==========================================
+
+xwayland-satellite {
+    // off
+    path "xwayland-satellite"
+}
+
+
+// ==========================================
+// 8. BACKGROUND BLUR
+// ==========================================
+
+blur {
+    passes 1
+    offset 2
+    noise 0.02
+    saturation 1.2
+}

@@ -1,0 +1,64 @@
+
+# ==========================================
+# Swaylock Configuration
+# Author: Faust
+# Theme: Material You
+# ==========================================
+
+# General
+daemonize
+show-failed-attempts
+ignore-empty-password
+
+# Background
+color=111318
+# image=/path/to/wallpaper.jpg
+# scaling=fill
+
+# Indicator
+indicator
+indicator-radius=110
+indicator-thickness=7
+indicator-caps-lock
+
+# Inside
+inside-color=111318
+inside-clear-color=111318
+inside-ver-color=111318
+inside-wrong-color=93000A
+
+inside-border-color=435E91
+inside-clear-border-color=435E91
+inside-ver-border-color=435E91
+inside-wrong-border-color=FFB4AB
+
+# Ring
+ring-color=435E91
+ring-clear-color=A8C7FA
+ring-ver-color=80C4FF
+ring-wrong-color=FFB4AB
+
+# Text
+text-color=E2E2E9
+text-clear-color=E2E2E9
+text-ver-color=E2E2E9
+text-wrong-color=E2E2E9
+
+# Key highlight
+key-hl-color=A8C7FA
+bs-hl-color=FFB4AB
+
+# Layout
+line-color=111318
+separator-color=111318
+font=Roboto
+font-size=18
+
+# Status
+clock
+timestr=%H:%M
+datestr=%A, %d %B
+text-caps-lock=Caps Lock
+text-ver=Verifying...
+text-wrong=Incorrect password
+text-clear=Cleared

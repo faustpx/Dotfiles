@@ -1,0 +1,156 @@
+
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+  "logo": {
+    "type": "none"
+  },
+
+  "display": {
+    "separator": " "
+  },
+
+  "modules": [
+    {
+      "type": "custom",
+      "format": "╭──────────────────╮",
+      "outputColor": "green"
+    },
+
+    {
+      "type": "title",
+      "key": "│   User          │",
+      "keyColor": "green",
+      "outputColor": "yellow"
+    },
+    {
+      "type": "host",
+      "key": "│ 󰌢  Hostname      │",
+      "keyColor": "green",
+      "outputColor": "cyan"
+    },
+
+    {
+      "type": "os",
+      "key": "│   Distro        │",
+      "format": "{name}",
+      "keyColor": "green",
+      "outputColor": "green"
+    },
+    {
+      "type": "kernel",
+      "key": "│   Kernel        │",
+      "keyColor": "green",
+      "outputColor": "blue"
+    },
+    {
+      "type": "uptime",
+      "key": "│ 󰅐  Uptime        │",
+      "keyColor": "green",
+      "outputColor": "magenta"
+    },
+    {
+      "type": "shell",
+      "key": "│ 󰆍  Shell         │",
+      "keyColor": "green",
+      "outputColor": "red"
+    },
+    {
+      "type": "packages",
+      "key": "│ 󰏖  Packages      │",
+      "keyColor": "green",
+      "outputColor": "yellow"
+    },
+    {
+      "type": "custom",
+      "format": "├──────────────────┤",
+      "outputColor": "green"
+    },
+    {
+      "type": "wm",
+      "key": "│   WM            │",
+      "keyColor": "green",
+      "outputColor": "magenta"
+    },
+    {
+      "type": "font",
+      "key": "│ 󰛖  Font          │",
+      "keyColor": "green",
+      "outputColor": "yellow"
+    },
+	{
+	  "type": "theme",
+	  "key": "│ 󰉼  GTK Theme     │",
+	  "keyColor": "green",
+	  "outputColor": "cyan"
+	},
+	{
+	  "type": "icons",
+	  "key": "│ 󰀻  Icon Theme    │",
+	  "keyColor": "green",
+	  "outputColor": "cyan"
+	},
+    {
+      "type": "custom",
+      "format": "├──────────────────┤",
+      "outputColor": "green"
+    },
+
+    {
+      "type": "board",
+      "key": "│ 󰚗  Motherboard   │",
+      "keyColor": "cyan",
+      "outputColor": "cyan"
+    },
+    {
+      "type": "cpu",
+      "key": "│ 󰻠  CPU           │",
+      "keyColor": "yellow",
+      "outputColor": "yellow"
+    },
+    {
+      "type": "physicalmemory",
+      "key": "│ 󰍛  RAM           │",
+      "keyColor": "magenta",
+      "outputColor": "magenta"
+    },
+    {
+      "type": "memory",
+      "key": "│ 󰘚  Memory        │",
+      "keyColor": "blue",
+      "outputColor": "blue"
+    },
+    {
+      "type": "gpu",
+      "key": "│ 󰢮  GPU           │",
+      "keyColor": "red",
+      "outputColor": "red"
+    },
+    {
+      "type": "disk",
+      "key": "│ 󰋊  Disk          │",
+      "format": "{mountpoint} {size-percentage}",
+      "keyColor": "green",
+      "outputColor": "green"
+    },
+
+    {
+      "type": "custom",
+      "format": "├──────────────────┤",
+      "outputColor": "green"
+    },
+
+    {
+      "type": "colors",
+      "key": "│ 󰏘  Colors        │",
+      "symbol": "circle",
+      "keyColor": "yellow"
+    },
+
+    {
+      "type": "custom",
+      "format": "╰──────────────────╯",
+      "outputColor": "green"
+    }
+  ]
+}

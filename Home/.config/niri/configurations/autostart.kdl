@@ -1,0 +1,21 @@
+//
+// NIRI CONFIGURATION
+// Author: Faust
+//
+
+// Authentication agent
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+
+// Wallpaper (the daemon restores the last image itself)
+spawn-at-startup "awww-daemon"
+
+// Notifications
+spawn-at-startup "mako"
+
+// Status bar
+//spawn-at-startup "dms" "run"
+spawn-at-startup "waybar"
+
+// Clipboard history (text and images)
+spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
+spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"

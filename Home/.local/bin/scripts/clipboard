@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+
+SCRIPT="$(realpath "$0")"
+TMP_DIR="$HOME/.cache/cliphist"
+
+mkdir -p "$TMP_DIR"
+
+# Launch Rofi
+if [[ -z "${ROFI_RETV+x}" ]]; then
+    exec rofi \
+        -modi "clipboard:$SCRIPT" \
+        -show clipboard \
+        -show-icons \
+        -display-clipboard "󰅍 Clipboard" \
+        -theme-str '
+            window {
+                width: 900px;
+                height: 500px;
+            }
+
+            listview {
+                columns: 1;
+                spacing: 4px;
+            }
+
+            element {
+                padding: 2px;
+                spacing: 4px;
+            }
+
+            element-icon {
+                size: 34px;
+            }
+
+            element-text {
+                vertical-align: 0.5;
+            }
+        '
+fi
+
+# Matches: <id><TAB>[[ binary data 12 KiB png 200x100 ]]
+image_re=$'^([0-9]+)\t\\[\\[ binary data .* (jpg|jpeg|png|bmp|gif|webp) [0-9]+x[0-9]+ \\]\\]$'
+
+# Handle selection
+if [[ "$ROFI_RETV" == 1 ]]; then
+
+    # Clear all clipboard history
+    if [[ "$ROFI_INFO" == "clear" ]]; then
+        cliphist wipe
+        rm -f "$TMP_DIR"/*
+        exit 0
+    fi
+
+    # Copy selected entry
+    if [[ "$1" =~ $image_re ]]; then
+        # Offer images with their real type so apps can paste them
+        type="${BASH_REMATCH[2]/#jpg/jpeg}"
+        cliphist decode <<< "$1" | wl-copy --type "image/$type"
+    else
+        cliphist decode <<< "$1" | wl-copy
+    fi
+    exit 0
+fi
+
+# Display clipboard entries
+if [[ "$ROFI_RETV" == 0 ]]; then
+
+    # Don't accept typed text that matches no entry
+    printf '\0no-custom\x1ftrue\n'
+
+    # Clear history option
+    printf '%s\0info\x1fclear\n' "󰆴 Clear all clipboard history"
+
+    # List clipboard history
+    cliphist list |
+    grep -aFv '<meta http-equiv="content-type"' |
+    while IFS= read -r data; do
+
+        if [[ "$data" =~ $image_re ]]; then
+            image="$TMP_DIR/${BASH_REMATCH[1]}.${BASH_REMATCH[2]}"
+
+            # Generate the preview once, before rofi needs it
+            [[ -s "$image" ]] || cliphist decode <<< "$data" > "$image"
+
+            printf '%s\0icon\x1f%s\n' "$data" "$image"
+        else
+            printf '%s\n' "$data"
+        fi
+
+    done
+fi

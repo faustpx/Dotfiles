@@ -1,0 +1,119 @@
+// ==========================================
+// 1. MAXIMIZED WINDOWS
+// ==========================================
+// VirtualBox
+window-rule {
+    match title="^VirtualBox$"
+    open-fullscreen true
+}
+
+// Vmware 
+window-rule {
+    match app-id="^Vmware$" 
+    exclude title="^(Preferences|.*Settings.*|.*About.*|.*Help.*|.*Software Updates.*|.*Message Log.*|.*Progress.*|.*Question.*|.*Removable Devices.*)$"
+    open-maximized-to-edges true
+}
+
+// Brave Browser
+window-rule {
+    match app-id="^brave-browser$"
+    match app-id="^brave-origin$"
+    open-maximized-to-edges true
+}
+
+// ==========================================
+// 2. FLOATING WINDOWS
+// ==========================================
+
+// Thunar dialogs
+window-rule {
+	match app-id="^xdg-desktop-portal-gtk$"
+    match app-id="^thunar$" title="^(File Properties|File Operation Progress|Properties|Delete|Confirm|Create Folder|Rename)"
+    open-floating true
+}
+
+// File chooser dialogs
+window-rule {
+    match title="^(Open Files?|Save Files?|Select Files?|Select Folder|Archive Manager)$"
+    open-floating true
+}
+
+// GNOME Archive Manager (File Roller)
+window-rule {
+    match app-id="^org\\.gnome\\.FileRoller$"
+    open-floating true
+}
+
+// Pulse Audio
+window-rule {
+    match app-id="^org.pulseaudio.pavucontrol$"
+    open-floating true
+}
+
+// VMware Preferences and Settings
+window-rule {
+	match app-id="^Vmware-netcfg$" 
+    match app-id="^Vmware$" title="^(Preferences|.*Settings.*|.*About.*|.*Help.*|.*Software Updates.*|.*Message Log.*)$"
+    exclude app-id="^Vmware$" 
+    open-floating true
+}
+
+// Steam windows except the main Steam window
+window-rule {
+    match app-id="steam"
+    exclude title=r#"^[Ss]team$"#
+    open-floating true
+}
+
+// ==========================================
+// 3. STEAM NOTIFICATIONS
+// ==========================================
+
+window-rule {
+    match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+    default-floating-position x=10 y=10 relative-to="bottom-right"
+    open-focused false
+}
+
+
+// ==========================================
+// 4. WINDOW APPEARANCE
+// ==========================================
+
+// Kitty transparency and blur
+window-rule {
+    match app-id="^kitty$"
+    
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// Optional rounded corners for all windows
+// Uncomment to enable.
+/-window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+
+// ==========================================
+// 5. LAYER RULES
+// ==========================================
+
+// Waybar blur
+layer-rule {
+    match namespace="^waybar$"
+
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+// Noctalia wallpaper backdrop
+layer-rule {
+    match namespace="^noctalia-wallpaper.*$"
+    place-within-backdrop true
+}

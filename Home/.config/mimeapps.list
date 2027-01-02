@@ -1,0 +1,34 @@
+[Default Applications]
+inode/directory=thunar.desktop
+text/plain=geany.desktop
+application/toml=geany.desktop
+text/x-shellscript=geany.desktop
+application/x-zerosize=geany.desktop
+image/jpeg=viewnior.desktop
+video/quicktime=mpv.desktop
+video/matroska=mpv.desktop
+video/mp4=mpv.desktop
+application/x-compressed-tar=org.gnome.FileRoller.desktop
+application/x-tar=org.gnome.FileRoller.desktop
+application/zip=org.gnome.FileRoller.desktop
+
+[Added Associations]
+text/plain=geany.desktop;
+application/toml=geany.desktop;
+text/x-shellscript=geany.desktop;
+application/x-zerosize=geany.desktop;
+application/schema+json=geany.desktop;
+application/json=geany.desktop;
+application/xml=geany.desktop;
+text/x-csrc=geany.desktop;
+application/x-yaml=geany.desktop;
+text/x-lua=geany.desktop;
+image/jpeg=viewnior.desktop;
+image/png=viewnior.desktop;
+application/x-xz-compressed-tar=org.gnome.FileRoller.desktop;
+audio/mpeg=audacious.desktop;vlc.desktop;
+video/mp4=mpv.desktop;vlc.desktop;
+video/quicktime=mpv.desktop;mpv.desktop;
+video/matroska=mpv.desktop;vlc.desktop;
+application/x-compressed-tar=org.gnome.FileRoller.desktop;
+application/x-tar=org.gnome.FileRoller.desktop;

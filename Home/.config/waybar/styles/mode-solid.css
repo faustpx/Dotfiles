@@ -1,0 +1,7 @@
+@define-color bar_bg @background;
+@define-color button_bg @background;
+@define-color module_bg @background;
+
+@define-color hover_fg @background;
+@define-color hover_bg @primary;
+@define-color hover_line @on_surface;

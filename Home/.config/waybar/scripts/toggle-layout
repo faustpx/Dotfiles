@@ -1,0 +1,9 @@
+#!/bin/sh
+
+current=$(niri msg keyboard-layouts | awk '/\*/ {print $2}')
+
+if [ "$current" = "0" ]; then
+    niri msg action switch-layout 1
+else
+    niri msg action switch-layout 0
+fi

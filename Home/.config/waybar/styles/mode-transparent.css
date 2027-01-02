@@ -1,0 +1,8 @@
+@define-color bar_bg alpha(@background, 0.80);
+@define-color button_bg transparent;
+@define-color module_bg transparent;
+
+@define-color hover_fg @background;
+@define-color hover_bg alpha(@primary, 0.80);
+@define-color hover_line alpha(@on_surface, 0.80);
+

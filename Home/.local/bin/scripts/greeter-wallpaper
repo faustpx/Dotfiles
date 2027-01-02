@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Show the current awww wallpaper on the dms-greeter login screen.
+set -euo pipefail
+
+CACHE="${GREETER_CACHE:-/var/cache/dms-greeter}"
+
+# First monitor's image, as reported by awww
+img="$(awww query | sed -n 's/.*currently displaying: image: //p' | sed -n 1p)"
+[[ -f "$img" ]] || { echo "No wallpaper image reported by awww" >&2; exit 1; }
+
+# The greeter can't read your home folder, so copy the image into its cache
+dest="$CACHE/awww-wallpaper.${img##*.}"
+sudo install -m 644 "$img" "$dest"
+
+# Point the default slot, and your own slot if there is one, at the copy
+for session in "$CACHE/session.json" "$CACHE/users/$USER/session.json"; do
+    [[ "$session" == */users/* ]] && ! sudo test -e "$session" && continue
+
+    old="$(sudo cat "$session" 2>/dev/null || true)"
+    new="$(jq --arg p "$dest" '.wallpaperPath = $p | .perMonitorWallpaper = false' <<< "${old:-{\}}")"
+    # tee writes through a symlink instead of replacing it
+    sudo tee "$session" > /dev/null <<< "$new"
+    sudo chmod g+r "$session"
+done
+
+echo "Greeter wallpaper set to $img"

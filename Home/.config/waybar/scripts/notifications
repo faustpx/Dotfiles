@@ -1,0 +1,7 @@
+#!/bin/bash
+
+if makoctl mode | grep -q do-not-disturb; then
+    echo '{"class":"on","alt":"on"}'
+else
+    echo '{"class":"off","alt":"off"}'
+fi

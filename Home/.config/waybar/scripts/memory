@@ -1,0 +1,12 @@
+#!/bin/sh
+awk '
+/MemTotal:/ { t=$2 }
+/MemFree:/ { f=$2 }
+/Buffers:/ { b=$2 }
+/^Cached:/ { c=$2 }
+/SReclaimable:/ { s=$2 }
+/Shmem:/ { h=$2 }
+END {
+    used=t-f-b-c-s+h
+    printf "%.1f G", used/1048576
+}' /proc/meminfo

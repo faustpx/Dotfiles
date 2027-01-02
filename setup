@@ -1,0 +1,288 @@
+#!/usr/bin/env bash
+
+# ============================================================
+#  Arch Linux Install - Post Install Script
+# ============================================================
+set -euo pipefail
+set -o errtrace
+
+# ── Colors ─────────────────────────────────────────────
+Green='\033[0;32m'
+Cyan='\033[1;36m'
+Red='\033[0;31m'
+Yellow='\033[1;33m'
+No='\033[0m'
+
+clear
+
+# ── Helpers ─────────────────────────────────────────────
+die()  { echo -e "${Red}[ERROR] $*${No}" >&2; exit 1; }
+info() { echo -e "${Cyan}[*] $*${No}"; }
+ok()   { echo -e "${Green}[✓] $*${No}"; }
+warn() { echo -e "${Yellow}[!] $*${No}"; }
+
+# ========== Check for yay ==========
+if ! command -v yay &> /dev/null; then
+  info "'yay' not found. Installing it now..."
+
+  # ── yay ───────────────────────────────────────────────────
+  cd "$HOME"
+  git clone https://aur.archlinux.org/yay-bin.git || die "Failed to clone yay-bin."
+  cd yay-bin
+  makepkg -si --noconfirm || die "Failed to build yay."
+  cd "$HOME"
+  rm -rf yay-bin
+  ok "yay installed."
+else
+  ok "yay is already installed."
+fi
+
+# ============================================================
+# Pacman Package lists
+# ============================================================
+
+# ── Shell choice ──
+echo "Which shell do you want?"
+echo "  1) dux-shell"
+echo "  2) waybar"
+while true; do
+  read -rp "Choice [1-2]: " choice
+  case "$choice" in
+    1) SHELL_CHOICE="dux";    break ;;
+    2) SHELL_CHOICE="waybar"; break ;;
+    *) warn "Please type 1 or 2." ;;
+  esac
+done
+
+# ── Window Manager ──
+wm_pkgs=(
+  niri xdg-desktop-portal xdg-desktop-portal-gtk xdg-desktop-portal-gnome
+  matugen cava qt6-multimedia-ffmpeg adw-gtk-theme
+  xwayland-satellite xorg-xhost greetd
+)
+
+if [[ $SHELL_CHOICE == dux ]]; then
+  wm_pkgs+=(dux-shell)
+else
+  wm_pkgs+=(waybar mako awww swaylock wlsunset resources)
+fi
+
+# ── Base Packages ──
+core_pkgs=(
+  cpupower man-db pacman-contrib jq rsync curl wget tmux fzf htop btop 
+  zsh fastfetch grim slurp wtype cliphist wl-clipboard
+)
+ 
+network_pkgs=(
+  sshfs inetutils dnsutils tor networkmanager-openvpn freerdp
+)
+ 
+file_mgmt_pkgs=(
+  thunar thunar-archive-plugin lsd file-roller zip p7zip unzip veracrypt
+)
+ 
+media_pkgs=(
+  pavucontrol mpv vlc vlc-plugin-ffmpeg audacious obs-studio
+  ffmpegthumbnailer tumbler luajit
+)
+ 
+audio_pkgs=(
+  pamixer playerctl
+)
+ 
+gstreamer_pkgs=(
+  gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad
+  gst-plugins-ugly yt-dlp
+)
+ 
+dev_pkgs=(
+  clang python-pip qtcreator gdb
+)
+ 
+qt_theme_pkgs=(
+  qt5ct qt6ct qt5-wayland qt6-wayland kvantum kvantum-qt5 qt6-tools
+  python-pyqt6 qt5-graphicaleffects
+)
+ 
+device_pkgs=(
+  android-tools scrcpy gvfs-mtp gvfs-gphoto2 mtpfs cdrtools lact corectrl
+)
+ 
+gui_pkgs=(
+  kitty geany ghex gnome-disk-utility remmina telegram-desktop
+  thunderbird obsidian qalculate-gtk viewnior qbittorrent gufw
+  nwg-look rofi rofi-emoji zed
+)
+ 
+font_pkgs=(
+  noto-fonts noto-fonts-emoji noto-fonts-cjk inter-font
+  ttf-dejavu ttf-liberation ttf-roboto ttf-roboto-mono-nerd
+  ttf-jetbrains-mono-nerd ttf-iosevka-nerd 
+  ttf-hack woff2-font-awesome
+)
+
+# ── Package list ──
+PACMAN_PKGS=(
+  "${wm_pkgs[@]}" 
+  "${core_pkgs[@]}" 
+  "${network_pkgs[@]}" 
+  "${file_mgmt_pkgs[@]}"
+  "${media_pkgs[@]}" 
+  "${audio_pkgs[@]}" 
+  "${gstreamer_pkgs[@]}" 
+  "${dev_pkgs[@]}"
+  "${qt_theme_pkgs[@]}"
+  "${device_pkgs[@]}" 
+  "${gui_pkgs[@]}" 
+  "${font_pkgs[@]}"
+)
+ 
+info "Installing ${#PACMAN_PKGS[@]} Pacman packages..."
+sudo pacman -Syu --needed --noconfirm "${PACMAN_PKGS[@]}"
+ok "Package installation done."
+sleep 3
+clear
+
+# ============================================================
+#  AUR Package lists
+# ============================================================
+# ── AUR Packages ──
+aur_pkgs=(
+  papirus-icon-theme-git papirus-folders-git
+  matcha-gtk-theme kvantum-theme-matchama bibata-cursor-theme-bin brave-origin-bin vscodium-bin
+  cmatrix-git dux-greeter-bin
+)
+
+if [[ $SHELL_CHOICE == waybar ]]; then
+  aur_pkgs+=(matuwall-bin wlogout)
+fi
+
+# ── AUR Fonts ──
+aur_font_pkgs=(
+  ttf-meslo-nerd-font-powerlevel10k ttf-joypixels
+)
+
+# ── Package list ──
+YAY_PKGS=(
+  "${aur_pkgs[@]}" 
+  "${aur_font_pkgs[@]}" 
+)
+
+info "Installing ${#YAY_PKGS[@]} AUR packages..."
+yay -S --needed --noconfirm "${YAY_PKGS[@]}"
+ok "AUR package installation done."
+sleep 3
+clear
+
+# ── Set Environment Variables ──
+info "Configuring environment variables"
+
+ENV_FILE="/etc/environment"
+
+ENV_VARS="\
+# Keyboard :
+XKB_DEFAULT_LAYOUT=fr,dz
+XKB_DEFAULT_VARIANT=,ar
+XKB_DEFAULT_OPTIONS=grp:alt_shift_toggle
+
+# GPU :
+DRI_PRIME=pci-0000_01_00_0
+RUSTICL_ENABLE=radeonsi
+"
+
+while IFS= read -r line; do
+    [[ -z "$line" || "$line" == \#* ]] && continue
+
+    key="${line%%=*}"
+
+    if grep -q "^${key}=" "$ENV_FILE"; then
+        sed -i "s|^${key}=.*|${line}|" "$ENV_FILE"
+    else
+        echo "$line" >> "$ENV_FILE"
+    fi
+done <<< "$ENV_VARS"
+ok "Environment variables configured."
+
+# ── Set icon color ──
+sudo papirus-folders -C bluegrey --theme Papirus-Dark
+ok "Setting icon color done."
+ 
+# ── Rebuild font cach ──
+fc-cache -fv
+ok "Rebuild font cach done."
+
+# ── Firewall ──
+info "Enabling UFW Firewall"
+sudo systemctl enable --now ufw
+
+# ── CPUPOWER Configuration  ──
+#info "Configuring CPUPOWER settings"
+#sudo tee /etc/default/cpupower > /dev/null <<EOF
+# CPU Governor
+#governor='schedutil'
+# 
+# Frequency limits (Ryzen 5 5600G tuned)
+#min_freq='1.4GHz'
+#max_freq='3.9GHz'
+#EOF
+ 
+#info "Enabling cpupower"
+#sudo systemctl enable --now cpupower
+#sudo systemctl restart cpupower
+# Apply settings immediately
+#sudo cpupower frequency-set -g schedutil
+
+# ── Setting the Cpu  ──
+info ">> Setting up Cpu Boost..."
+cat <<EOF | sudo tee /etc/systemd/system/disable-cpu-boost.service > /dev/null
+[Unit]
+Description=Disable CPU Boost
+After=multi-user.target
+ 
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c '[ -f /sys/devices/system/cpu/cpufreq/boost ] && echo 0 > /sys/devices/system/cpu/cpufreq/boost'
+RemainAfterExit=true
+ 
+[Install]
+WantedBy=multi-user.target
+EOF
+ 
+sudo systemctl daemon-reload
+sudo systemctl enable --now disable-cpu-boost.service
+ok "✅ CPU Boost is disabled and will stay disabled after reboot."
+sleep 3
+clear
+
+# ========== Zsh ==========
+info "Setting Zsh as Default"
+chsh -s /bin/zsh
+mkdir -p $HOME/Pictures/Screenshots
+ 
+# ========== Greeter Setup ==========
+info "Enabling Login Manager :"
+# Enable DMS Greeter :
+dms-greeter enable 
+dms-greeter sync
+sudo systemctl enable greetd
+ 
+# Setting Keybord :
+sudo localectl set-x11-keymap fr,dz pc101 "" grp:alt_shift_toggle
+ 
+# Setting Xhost :
+#xhost +si:localuser:root 
+ 
+# === User Dotfiles ===
+echo ">> Copying user dotfiles..."
+
+mkdir -p "$HOME/.config"
+if [[ -d "Home" ]]; then
+    cp -a Home/. "$HOME/"
+else
+    echo "Error: Home directory not found!"
+    exit 1
+fi
+update-desktop-database $HOME/.local/share/applications
+ 
+# ========== Done ==========
+ok "✅ All done! Please reboot your system to apply changes."

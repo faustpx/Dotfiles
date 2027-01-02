@@ -1,0 +1,128 @@
+{
+	"layer": "top",
+	"position": "bottom",
+	//"margin-bottom": 5,
+	"height": 35,
+	//"width": 1200,
+	"spacing": 0,
+
+
+
+	// # LEFT MODULES #
+    // #______________#
+    "modules-left": [
+    "niri/workspaces", 
+    "wlr/taskbar"
+    ],
+    
+    // # CENTER MODULES #
+    // #________________#
+	"modules-center": [
+	"clock",
+	"custom/notifications",
+	"custom/notifications-history",
+	],
+	
+		
+    // # RIGHT MODULES #
+    // #_______________#
+    "modules-right": [
+		"tray",
+		"custom/clipboard",
+		"niri/language", 
+		"temperature", 
+		"cpu", 
+		"custom/memory",
+    ],
+
+    // Workspaces :
+	"niri/workspaces": {
+		"format-window-separator": "|",
+        "disable-scroll": true,
+        "on-click": "activate",
+        "persistent_workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": [],
+            "6": [],
+            "7": [],
+            "8": [],
+            "9": [],
+            "10": []
+        },
+    },
+
+	// Taskbar :
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 24,
+        "tooltip-format": "{title}",
+        "icon-theme" : "Papirus-Dark",
+        "on-click": "activate",
+        "on-click-right": "minimize",
+        //"on-click-right": "close",
+    },
+    
+    // Clock :
+	"clock": {
+		"format": "{:%a %b %d  %H:%M}",
+		"tooltip": false,
+	},
+	
+	// Notifications :
+	"custom/notifications": {
+		"format": "{icon}",
+		"format-icons": {
+			"on": "",
+			"off": ""
+		},
+		"tooltip": false,
+		"return-type": "json",
+		"exec": "~/.config/waybar/scripts/notifications",
+		"interval": 2,
+		"on-click": "makoctl mode -t do-not-disturb",
+		"on-click-right": "~/.config/waybar/scripts/notification-history"
+	},
+	
+	// Systray :
+    "tray": {
+        "icon-size": 21,
+        "spacing": 10
+    },
+    
+	// Clipboard Manager :
+	"custom/clipboard": {
+		"format": "󰅍",
+		"tooltip": true,
+		"tooltip-format": "Clipboard History",
+		"on-click": "~/.local/bin/scripts/clipboard"
+	},   
+
+	// Keyboard Layouts :
+	"niri/language": {
+		"format": "{}",
+		"format-fr": "FR",
+		"format-ar": "DZ",
+		"on-click": "~/.config/waybar/scripts/toggle-layout"
+	},
+    
+    // CPU :
+    "cpu": {
+        "format": " {usage}%",
+        "tooltip": true,
+        "max-length": 10,
+        "on-click": "resources -t cpu"
+    },
+ 
+	// Memory :
+	"custom/memory": {
+		"exec": "~/.config/waybar/scripts/memory",
+		"interval": 3,
+		"format": "󰚗 {}",
+		"tooltip": false,
+		"on-click": "resources -t memory"
+	},	
+	
+}
